@@ -207,7 +207,7 @@ const initMap=()=>{
  const fail=()=>{if(ok||drawn)return;try{m&&m.remove()}catch(e){}drawSchematic();};
  try{
   m=L.map(el,{scrollWheelZoom:false}).setView([46.3095,7.4835],15);
-  const P=[['https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png','&copy; OpenStreetMap &copy; CARTO'],['https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png','&copy; OpenStreetMap &copy; OpenTopoMap']];
+  const P=[['https://tile.openstreetmap.org/{z}/{x}/{y}.png','&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'],['https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png','&copy; OpenStreetMap &copy; OpenTopoMap']];
   let pi=0,tl;
   const addTiles=()=>{tl=L.tileLayer(P[pi][0],{maxZoom:19,subdomains:'abc',attribution:P[pi][1]}).addTo(m);
    tl.on('tileload',()=>{ok=true;});
