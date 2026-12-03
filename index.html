@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wild 110 · Logement Crans-Montana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical race-week planning, calm and precise, like a good race guide.
+   IDEA: a Swiss yellow trail signpost and a topo map of the Montana plateau.
+   PICTURE: a schematic map of the plateau, numbered pins and walking rings around Place d'Ycoor.
+   COLOUR and TYPE: white or night slate ground, slate ink, Wanderweg yellow accent; Barlow Condensed for signs, Barlow for text.
+   LAYOUT: signpost title, map with pin list, comparison table, verdict, questions to ask, sources. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f171d);--ink:light-dark(#18232b,#e8edf1);--soft:light-dark(#5a6872,#9fb0bc);
+--line:light-dark(#dfe5ea,#24323c);--panel:light-dark(#f3f6f8,#16222a);
+--sign:#f5c400;--signink:#1a1a1a;--slate:light-dark(#1d2b36,#d8e2e9);--lake:light-dark(#9cc6e0,#2c5a78);
+--ground:light-dark(#eef2ea,#16211c);--contour:light-dark(#d3dccd,#22302a);--ring:light-dark(#18232b,#e8edf1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}h3{font-size:22px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}
+.scroll{overflow-x:auto}
+.top{background:var(--sign);color:var(--signink)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
+.top p{margin:8px 0 0;font-size:17px;max-width:60ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px}
+.fact{background:var(--signink);color:var(--sign);padding:8px 14px;font-family:"Barlow Condensed";font-weight:700;font-size:19px;white-space:nowrap;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.map{border:1px solid var(--line);background:var(--ground);aspect-ratio:1000/940}
+.bigmap{display:flex;align-items:center;justify-content:center;min-height:52px;margin-bottom:12px;background:var(--sign);color:var(--signink);font-family:"Barlow Condensed";font-weight:700;font-size:22px;text-decoration:none;padding:8px 16px;text-align:center}.bigmap:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.lpin{display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.lpin b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#1d2b36;color:#fff;border:3px solid #fff;font-family:"Barlow Condensed";font-size:19px;box-shadow:0 1px 4px #0006}
+.lpin span{display:none;font-family:"Barlow Condensed";font-weight:700;font-size:17px;color:#18232b;background:#fffd;padding:1px 6px}
+.lpin.on span,.lpin:hover span{display:inline}
+.leaflet-marker-icon:has(.lpin.on){z-index:9999!important}
+.lpin.on b{background:#f5c400;color:#1a1a1a;border-color:#1a1a1a}
+.lstart{width:26px;height:26px;background:#f5c400;border:3px solid #1a1a1a;transform:rotate(45deg);box-shadow:0 1px 4px #0006}
+.leaflet-container{font:inherit}
+.gl{display:block;font-size:14px;padding:4px 12px 0 64px;color:var(--soft)}
+.map>svg{display:block;width:100%;height:100%}
+.pin{cursor:pointer}.pin circle{transition:r .15s}.pin.on circle.c{fill:var(--sign);stroke:var(--signink)}.pin.on .nt{fill:var(--signink)}.map>svg{user-select:none;-webkit-user-select:none}
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.list button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+.list button:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
+.list button.on{border-color:var(--sign);box-shadow:inset 5px 0 0 var(--sign)}
+.num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--slate);color:var(--bg);font-family:"Barlow Condensed";font-weight:700;font-size:19px}
+.list b{display:block;font-weight:600;line-height:1.25}.list small{color:var(--soft)}
+.price{font-family:"Barlow Condensed";font-weight:700;font-size:19px;white-space:nowrap;text-align:right}
+.note{color:var(--soft);font-size:14px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Barlow Condensed";font-size:17px;font-weight:700;border-bottom:2px solid var(--ink)}
+td.n{text-align:right;white-space:nowrap}tr.on td{background:color-mix(in srgb,var(--sign) 22%,transparent)}
+a{color:inherit;text-decoration-color:var(--sign);text-decoration-thickness:2px;text-underline-offset:3px}
+.tag{display:inline-block;font-size:13px;padding:1px 7px;border:1px solid var(--line);margin:2px 4px 0 0;white-space:nowrap}
+.good{border-color:#3f8f5a}.bad{border-color:#c4472d}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{border-top:6px solid var(--sign);background:var(--panel);padding:18px}
+.card p{margin:8px 0 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+ol.q{margin:0;padding-left:22px}ol.q li{margin-bottom:6px}
+.contact{background:var(--panel);padding:14px 16px;margin-bottom:10px}
+.dark{background:var(--slate);color:var(--bg)}.dark a{color:var(--bg)}
+@media(max-width:860px){.mapgrid,.cols{grid-template-columns:minmax(0,1fr)}.verdict{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}td.n{text-align:start}}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:p 2.4s ease-out infinite;transform-origin:center;transform-box:fill-box}@keyframes p{0%{opacity:.7;transform:scale(.6)}100%{opacity:0;transform:scale(2.2)}}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<header class="band top"><div class="wrap">
+  <div>
+    <h1>Wild 110 : où dormir à Crans-Montana</h1>
+    <p>Du vendredi 10 au dimanche 12 septembre 2027, pour 5 personnes. Le critère numéro un : rentrer à pied de la Place d'Ycoor après 113 km.</p>
+  </div>
+  <div class="facts">
+    <span class="fact">Départ ven. 23h</span><span class="fact">Barrière 30 h</span><span class="fact">5 personnes</span><span class="fact">2 nuits</span>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap mapgrid">
+  <div>
+    <a class="bigmap" href="https://www.google.com/maps/dir/46.31169,7.47994/46.30413,7.48059/46.31056,7.47361/46.3112,7.4815/46.3128,7.4810/46.31028,7.48361/46.3195,7.4975">Voir tous les logements sur Google Maps ↗</a>
+    <div class="map fig" id="map" role="img" aria-label="Carte schématique du plateau de Montana avec les logements numérotés"></div>
+    <p class="note">Le bouton jaune ouvre la vraie carte : départ (A), puis La Moubra, Bella Lui, Corfou, Merises, Helvetia et Barzettes-Vacances (B à G). Ouverte depuis le fichier ou un hébergeur classique, la carte ci-dessus est une vraie carte OpenStreetMap ; sur claude.ai, qui bloque les fonds de carte, elle se replie sur un schéma à l'échelle. Les annonces Airbnb et d'agence ne donnent l'adresse exacte qu'après réservation : leurs repères (marqués ~) sont approximatifs. La Place d'Ycoor et l'Helvetia Intergolf sont placés exactement.</p>
+  </div>
+  <div>
+    <h2>Les 10 options, du moins cher au plus cher</h2>
+    <ul class="list" id="list"></ul>
+    <p class="note">Prix : estimation pour 2 nuits, week-end de course. Aucun site n'affiche encore de tarif pour septembre 2027.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Comparatif</h2>
+  <table class="stack" id="tbl">
+    <thead><tr><th>#</th><th>Logement</th><th>Distance départ</th><th>Couchages</th><th>Sdb</th><th>2 nuits (estim.)</th><th>Points clés</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Le verdict</h2>
+  <div class="verdict">
+    <div class="card"><h3>1. La Moubra</h3><p>Le moins cher, et de loin : emplacement de tente, ou dortoir si vous ne voulez pas camper. À 850 m du départ, au bord du lac. Prévoir des duvets chauds : on est à 1 500 m d'altitude en septembre.</p></div>
+    <div class="card"><h3>2. Corfou A 5</h3><p>Si Interhome accepte 2 nuits : le moins cher des appartements bien placés, 2 salles de bain, à 2 minutes du départ.</p></div>
+    <div class="card"><h3>3. Barzettes-Vacances</h3><p>L'appartement le moins cher pour 5, avec parking. Mais il est à 1,6 km au-dessus du centre, long à rejoindre à pied après la course.</p></div>
+  </div>
+  <p class="note">Bella Lui paraît économique, mais elle a surtout des chambres doubles : pour 5, il faut en payer 2 ou 3. Grenon–Ycoor, le duplex et l'Helvetia sont trop chers pour ce budget.</p>
+</div></section>
+
+<section class="band dark"><div class="wrap cols">
+  <div>
+    <h2>Les questions à poser</h2>
+    <ol class="q">
+      <li>Septembre 2027 est-il déjà ouvert à la réservation ?</li>
+      <li>Acceptez-vous un séjour de 2 nuits, ou 3 jusqu'au lundi 13 ?</li>
+      <li>Départ tardif possible le dimanche ? J'arrive peut-être dans la nuit.</li>
+      <li>Annulation gratuite jusqu'à quelle date ?</li>
+      <li>Parking inclus, et à quelle distance de la Place d'Ycoor ?</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Contacts directs</h2>
+    <div class="contact" style="background:transparent;border:1px solid currentColor">Montan'Agence : location@montanagence.ch · +41 27 481 43 43</div>
+    <div class="contact" style="background:transparent;border:1px solid currentColor">Camping La Moubra : moubra@campings.ch · +41 27 481 28 51</div>
+    <div class="contact" style="background:transparent;border:1px solid currentColor">Auberge Bella Lui : +41 27 481 31 14</div>
+    <div class="contact" style="background:transparent;border:1px solid currentColor">Helvetia Intergolf : info@helvetia-intergolf.ch · +41 27 485 88 88</div>
+    <div class="contact" style="background:transparent;border:1px solid currentColor">Ados de 10 à 17 ans : la Wild NextGen (10 km) part samedi 11 à 9h de Crans-Montana.</div>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-top:24px"><div class="wrap">
+  <h3>D'où viennent les prix</h3>
+  <p class="note" style="max-width:80ch">Fourchettes du marché local, prises vers le haut pour le week-end de course : un 2 chambres l'été entre 275 et 580 CHF la nuit (Séjours Alpin), 320–500 CHF en haute saison et 500–900 CHF pour 3 chambres et plus (location-crans-montana.com). Helvetia : à partir d'environ 322 $ la nuit sur Kayak, type de chambre non précisé. Corfou : tarif Interhome à la semaine. La Moubra : tente à partir de 8 CHF (parking.ch), prix indicatif ACSI d'environ 55–68 € la nuit pour un emplacement, dortoir non tarifé en ligne. Barzettes-Vacances : 2 chambres Interhome dès 79–89 € la nuit en basse saison. Bella Lui : un avis Google fait état de 333 £ pour 2 nuits à deux. Vérifie chaque prix au moment de réserver.</p>
+  <p class="note"><a href="https://wildstrubel.utmb.world/races/wild-110">Wild 110</a> · <a href="https://wildstrubel.utmb.world/fr/discover/experience-the-place/accommodation">Hébergement partenaire de la course</a> · <a href="https://www.airbnb.fr/s/Crans-Montana--Suisse/homes?checkin=2027-09-10&amp;checkout=2027-09-12&amp;adults=5">Recherche Airbnb datée</a> · <a href="https://www.booking.com/searchresults.fr.html?ss=Crans-Montana&amp;checkin=2027-09-10&amp;checkout=2027-09-12&amp;group_adults=5&amp;no_rooms=1">Recherche Booking datée</a></p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const D=[
+ {n:1,s:"La Moubra",t:"Camping ou dortoir La Moubra",u:"https://www.campingmoubra.ch",la:46.30413,lo:7.48059,q:"Camping La Moubra, Impasse de la Plage 2, Crans-Montana",d:"~850 m",bed:"Tente, ou dortoir partagé",sdb:"Communs",p:"150–600",k:[["Le moins cher","good"],["Au bord du lac","good"],["Montée au retour","bad"],["Nuits fraîches en tente","bad"]]},
+ {n:2,s:"Barzettes-Vacances",t:"Barzettes-Vacances 454 (Interhome)",u:"https://chalet.myswitzerland.com/holiday-rentals/crans-montana/barzettes-vacances-454-entree-n-14-280165",la:46.3195,lo:7.4975,ap:1,d:"~1,6 km",bed:"3 ch., 5",sdb:"1",p:"300–500",k:[["Appartement le moins cher","good"],["Parking","good"],["Loin après la course","bad"]]},
+ {n:3,s:"Corfou A 5",t:"Corfou A 5 (Interhome / Maeva)",u:"https://www.interhome.co.uk/switzerland/valais/crans-montana/apartment-corfou-a-5-ch3962.295.2",la:46.3112,lo:7.4815,ap:1,d:"~130 m",bed:"2 ch., 5",sdb:"2",p:"400–800",k:[["90 m², vue lac","good"],["Très proche","good"],["Souvent à la semaine","bad"]]},
+ {n:4,s:"Condo",t:"Airbnb condo central",u:"https://www.airbnb.fr/rooms/53579550",d:"« central »",bed:"2 ch. + canapé-lit, 5",sdb:"1",p:"500–900",k:[["Parking intérieur","good"],["53 m², serré","bad"]]},
+ {n:5,s:"Barzettes Airbnb",t:"Airbnb Barzettes, pied de télécabine",u:"https://www.airbnb.fr/rooms/51481565",la:46.3206,lo:7.4988,ap:1,d:"~1,8 km",bed:"2 ch., 5",sdb:"1",p:"500–900",k:[["Superhôte","good"],["Loin après la course","bad"]]},
+ {n:6,s:"Merises 20",t:"Merises 20 (Maeva)",u:"https://www.maeva.com/fr-fr/pages/fiche.php?id=1226871",la:46.3128,lo:7.4810,ap:1,d:"~150 m",bed:"2 ch. + canapé-lit, 5",sdb:"2",p:"600–1 000",k:[["Bus Ycoor à 200 m","good"],["Un enfant au salon","bad"]]},
+ {n:7,s:"Helvetia Intergolf",t:"Aparthotel Helvetia Intergolf",u:"https://www.helvetia-intergolf.ch",la:46.31028,lo:7.48361,q:"Hotel Helvetia Intergolf, Rte de la Moubra 8, Crans-Montana",d:"~320 m",bed:"2 ch. + lit pliant",sdb:"2",p:"650–1 000",k:[["Piscine, sauna","good"],["Check-out 11h","bad"]]},
+ {n:8,s:"Bella Lui",t:"Auberge de jeunesse Bella Lui",u:"https://www.crans-montana.ch/en/youth_hostel",la:46.31056,lo:7.47361,q:"Youth Hostel Crans-Montana, Route du Zotzet 8, Crans-Montana",d:"~500 m",bed:"Chambres doubles, 2 ou 3",sdb:"Privées",p:"800–1 100",k:[["Vue, terrasses","good"],["Plusieurs chambres à payer","bad"],["Parking 10 CHF/jour","bad"]]},
+ {n:9,s:"Grenon–Ycoor",t:"Airbnb 120 m², entre Grenon et Ycoor",u:"https://www.airbnb.fr/rooms/44470735",la:46.3108,lo:7.4778,ap:1,d:"~190 m",bed:"3 ch., jusqu'à 9",sdb:"2",p:"1 000–1 800",k:[["Le mieux placé","good"],["Trop grand, trop cher","bad"]]},
+ {n:10,s:"Duplex",t:"Airbnb duplex 3 chambres",u:"https://www.airbnb.fr/rooms/21158642",d:"non précisé",bed:"3 ch., 6",sdb:"2",p:"1 000–1 800",k:[["Départ jusqu'à midi","good"],["Trop cher","bad"]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const X=lo=>(lo-7.470)*50000, Y=la=>(46.316-la)*72200, M=0.649;
+const YC={la:46.31169,lo:7.47994}, YX=X(YC.lo), YY=Y(YC.la);
+const DEST="Place d'Ycoor, Crans-Montana";
+const gm=o=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(o.q||(o.la+","+o.lo));
+const gw=o=>"https://www.google.com/maps/dir/?api=1&travelmode=walking&origin="+encodeURIComponent(o.q||(o.la+","+o.lo))+"&destination="+encodeURIComponent(DEST);
+const onMap=D.filter(o=>o.la&&X(o.lo)<1000&&Y(o.la)>0&&Y(o.la)<940);
+const off=D.filter(o=>o.la&&!onMap.includes(o));
+const lab={9:[0,"middle",58],8:[0,"middle",58]};
+const pins=onMap.map(o=>{const x=X(o.lo),y=Y(o.la),[dx,an,dy]=lab[o.n]||[34,"start",0];
+ return `<g class="pin" data-n="${o.n}" tabindex="0" role="button" aria-label="${esc(o.t)}">
+ <circle class="c" cx="${x}" cy="${y}" r="26" fill="var(--slate)" stroke="var(--bg)" stroke-width="4"/>
+ <text class="nt" x="${x}" y="${y+9}" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="28" fill="var(--bg)">${o.n}</text>
+ <text x="${x+dx}" y="${y+8+dy}" text-anchor="${an}" font-family="Barlow Condensed" font-weight="700" font-size="24" fill="var(--ink)" stroke="var(--ground)" stroke-width="6" paint-order="stroke">${esc(o.s)}${o.ap?" ~":""}</text></g>`}).join('');
+const offs=off.map((o,i)=>`<g class="pin" data-n="${o.n}" tabindex="0" role="button" aria-label="${esc(o.t)}" transform="translate(${660},${30+i*60})">
+ <rect width="320" height="48" rx="24" fill="var(--panel)" stroke="var(--line)"/>
+ <circle class="c" cx="24" cy="24" r="20" fill="var(--slate)"/><text class="nt" x="24" y="32" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="22" fill="var(--bg)">${o.n}</text>
+ <text x="54" y="31" font-family="Barlow Condensed" font-weight="700" font-size="20" fill="var(--ink)">${esc(o.s)} · ${esc(o.d)} ↗</text></g>`).join('');
+const R=500*M, R2=250*M;
+const contours=[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M-20 ${60+i*110} C 250 ${20+i*112}, 600 ${110+i*104}, 1020 ${10+i*118}" fill="none" stroke="var(--contour)" stroke-width="2"/>`).join('');
+let drawn=false;
+const drawSchematic=()=>{if(drawn)return;drawn=true;const el=document.getElementById('map');el.className='map fig';el.removeAttribute('style');el.innerHTML=`<svg viewBox="0 0 1000 940" preserveAspectRatio="xMidYMid meet">
+<rect width="1000" height="940" fill="var(--ground)"/>${contours}
+<ellipse cx="${X(7.475651)}" cy="${Y(46.3098)}" rx="70" ry="38" fill="var(--lake)"/>
+<text x="${X(7.475651)}" y="${Y(46.3098)+66}" text-anchor="middle" font-size="22" fill="var(--soft)" font-family="Barlow">Étang Grenon</text>
+<circle cx="${YX}" cy="${YY}" r="${R}" fill="none" stroke="var(--ring)" stroke-opacity=".45" stroke-dasharray="8 10" stroke-width="2.5"/>
+<circle cx="${YX}" cy="${YY}" r="${R2}" fill="var(--sign)" fill-opacity=".16" stroke="var(--ring)" stroke-opacity=".55" stroke-dasharray="8 10" stroke-width="2.5"/>
+<text x="${YX}" y="${YY-R2-12}" text-anchor="middle" font-size="20" fill="var(--soft)" font-family="Barlow" stroke="var(--ground)" stroke-width="5" paint-order="stroke">250 m · 3 min</text>
+<text x="${YX}" y="${YY+R+30}" text-anchor="middle" font-size="20" fill="var(--soft)" font-family="Barlow">500 m · 6 min à pied</text>
+<circle class="pulse" cx="${YX}" cy="${YY}" r="24" fill="var(--sign)"/>
+<rect x="${YX-15}" y="${YY-15}" width="30" height="30" fill="var(--sign)" stroke="var(--signink)" stroke-width="3" transform="rotate(45 ${YX} ${YY})"/>
+<g font-family="Barlow Condensed" font-weight="700"><rect x="${YX-268}" y="${YY-20}" width="236" height="40" fill="var(--sign)"/><text x="${YX-150}" y="${YY+8}" text-anchor="middle" font-size="24" fill="var(--signink)">Départ · Place d'Ycoor</text></g>
+<ellipse cx="${X(7.4781)}" cy="${Y(46.3043)}" rx="60" ry="34" fill="var(--lake)"/><text x="${X(7.4781)-70}" y="${Y(46.3043)+8}" text-anchor="end" font-size="22" fill="var(--soft)" font-family="Barlow">Étang de la Moubra</text>
+${pins}${offs}
+<g transform="translate(36,900)"><rect width="${R2}" height="10" fill="var(--ink)"/><rect width="${R2/2}" height="10" fill="var(--sign)"/><text y="-10" font-size="18" fill="var(--soft)" font-family="Barlow">0</text><text x="${R2}" y="-10" text-anchor="end" font-size="18" fill="var(--soft)" font-family="Barlow">250 m</text></g>
+<g transform="translate(40,60)"><path d="M0 -30 L12 10 L0 3 L-12 10 Z" fill="var(--ink)"/><text y="36" text-anchor="middle" font-size="18" fill="var(--ink)" font-family="Barlow Condensed" font-weight="700">N</text></g>
+</svg>`;
+};
+const links=o=>o.la?`<span class="gl"><a href="${gm(o)}">Google Maps</a> · <a href="${gw(o)}">À pied jusqu'au départ</a></span>`:`<span class="gl">Adresse sur demande à l'hôte</span>`;
+document.getElementById('list').innerHTML=D.map(o=>`<li><button data-n="${o.n}"><span class="num">${o.n}</span><span><b>${esc(o.t)}</b><small>${esc(o.d)} du départ · ${esc(o.sdb)} sdb</small></span><span class="price">${esc(o.p)} CHF</span></button>${links(o)}</li>`).join('');
+document.querySelector('#tbl tbody').innerHTML=D.map(o=>`<tr data-n="${o.n}"><td>${o.n}</td><td><a href="${esc(o.u)}">${esc(o.t)}</a></td><td class="n">${esc(o.d)}</td><td>${esc(o.bed)}</td><td class="n">${esc(o.sdb)}</td><td class="n">${esc(o.p)} CHF</td><td>${o.k.map(([t,c])=>`<span class="tag ${c}">${esc(t)}</span>`).join('')}</td></tr>`).join('');
+const sel=n=>{document.querySelectorAll('[data-n]').forEach(e=>e.classList.toggle('on',e.dataset.n==n));};
+document.addEventListener('click',e=>{const t=e.target.closest('.pin,.lpin,.list button');if(t){sel(t.dataset.n);const li=document.querySelector('.list button[data-n="'+t.dataset.n+'"]');if(t.classList.contains('pin')&&li)li.scrollIntoView({block:'nearest',behavior:'smooth'});}});
+document.addEventListener('keydown',e=>{const t=e.target.closest('.pin');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel(t.dataset.n);}});
+const initMap=()=>{
+ const el=document.getElementById('map');
+ if(!window.L){drawSchematic();return;}
+ let m,ok=false;
+ const fail=()=>{if(ok||drawn)return;try{m&&m.remove()}catch(e){}drawSchematic();};
+ try{
+  m=L.map(el,{scrollWheelZoom:false}).setView([46.3095,7.4835],15);
+  const P=[['https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png','&copy; OpenStreetMap &copy; CARTO'],['https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png','&copy; OpenStreetMap &copy; OpenTopoMap']];
+  let pi=0,tl;
+  const addTiles=()=>{tl=L.tileLayer(P[pi][0],{maxZoom:19,subdomains:'abc',attribution:P[pi][1]}).addTo(m);
+   tl.on('tileload',()=>{ok=true;});
+   tl.on('tileerror',()=>{if(ok)return;if(pi<P.length-1){m.removeLayer(tl);pi++;addTiles();}else fail();});};
+  addTiles();setTimeout(fail,6000);
+  L.circle([YC.la,YC.lo],{radius:250,color:'#1a1a1a',weight:1,dashArray:'6 8',fillColor:'#f5c400',fillOpacity:.15}).addTo(m);
+  L.circle([YC.la,YC.lo],{radius:500,color:'#1a1a1a',weight:1,dashArray:'6 8',fill:false}).addTo(m);
+  L.marker([YC.la,YC.lo],{icon:L.divIcon({className:'',html:'<div class="lstart"></div>',iconSize:[26,26],iconAnchor:[13,13]})}).bindTooltip('Départ Wild 110 · Place d\'Ycoor',{direction:'top',offset:[0,-14]}).addTo(m);
+  const pts=[[YC.la,YC.lo]];
+  D.filter(o=>o.la).forEach(o=>{if(o.la<46.318)pts.push([o.la,o.lo]);
+   L.marker([o.la,o.lo],{icon:L.divIcon({className:'',html:`<div class="lpin" data-n="${o.n}"><b>${o.n}</b><span>${esc(o.s)}${o.ap?' ~':''}</span></div>`,iconSize:null,iconAnchor:[17,17]})}).addTo(m);});
+  m.fitBounds(pts,{padding:[40,40]});
+ }catch(e){fail();}
+};
+initMap();
+sel(1);
+}
+</script>
+</body>
+</html>
