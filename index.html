@@ -209,7 +209,7 @@ ${pins}${offs}
 };
 const links=o=>o.la?`<span class="gl"><a href="${gm(o)}">Google Maps</a> · <a href="${gw(o)}">${o.car?'Itinéraire':'À pied'} jusqu'au départ</a></span>`:`<span class="gl">Adresse sur demande à l'hôte</span>`;
 const pr=o=>`<span class="price">${esc(o.p)}${o.real?'<small class="real">prix réel</small>':(o.key<90000?'<small class="est">estimation</small>':'')}</span>`;
-document.getElementById('list').innerHTML=D.map(o=>`<li><button data-n="${o.n}"><span class="num${o.car?' car':''}">${o.n}</span><span><b>${esc(o.t)}</b><small>${esc(o.d)} · ${esc(o.sdb)} sdb</small></span>${pr(o)}</button>${links(o)}</li>`).join('');
+document.getElementById('list').innerHTML=D.map(o=>`<li><button data-n="${o.n}"><span class="num${o.car?' car':''}">${o.n}</span><span><b>${esc(o.t)}</b><small>${esc(o.d)}${o.sdb!=='?'?' · sdb : '+esc(o.sdb):''}</small></span>${pr(o)}</button>${links(o)}</li>`).join('');
 document.querySelector('#tbl tbody').innerHTML=D.map(o=>`<tr data-n="${o.n}"><td>${o.n}</td><td><a href="${esc(o.u)}">${esc(o.t)}</a></td><td class="n">${esc(o.d)}</td><td>${esc(o.bed)}</td><td class="n">${esc(o.sdb)}</td><td class="n">${esc(o.p)}${o.real?' ✓':''}</td><td>${o.k.map(([t,c])=>`<span class="tag ${c}">${esc(t)}</span>`).join('')}</td></tr>`).join('');
 const sel=n=>{document.querySelectorAll('[data-n]').forEach(e=>e.classList.toggle('on',e.dataset.n==n));};
 document.addEventListener('click',e=>{const t=e.target.closest('.pin,.lpin,.list button,tr[data-n]');if(t){sel(t.dataset.n);const li=document.querySelector('.list button[data-n="'+t.dataset.n+'"]');if(t.classList.contains('pin')&&li)li.scrollIntoView({block:'nearest',behavior:'smooth'});}});
