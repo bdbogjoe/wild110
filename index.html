@@ -50,6 +50,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3vw,34px);margin-botto
 .list button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
 .list button:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
 .list button.on{border-color:var(--sign);box-shadow:inset 5px 0 0 var(--sign)}
+.num.car{background:var(--bg);color:var(--slate);box-shadow:inset 0 0 0 2px var(--slate)}
 .num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--slate);color:var(--bg);font-family:"Barlow Condensed";font-weight:700;font-size:19px}
 .list b{display:block;font-weight:600;line-height:1.25}.list small{color:var(--soft)}
 .price small{display:block;font:600 12px Barlow,sans-serif;text-align:right}.price small.real{color:#3f8f5a}.price small.est{color:var(--soft)}
@@ -94,14 +95,14 @@ ol.q{margin:0;padding-left:22px}ol.q li{margin-bottom:6px}
   <div>
     <h2>Toutes les options, du moins cher au plus cher</h2>
     <ul class="list" id="list"></ul>
-    <p class="note">Prix pour 2 nuits. « Prix réel » : relevé sur Airbnb ou Booking le 4 décembre 2026 pour ces dates, frais compris, annulation gratuite (1 € ≈ 0,93 CHF pour le tri). « Estimation » : fourchette du marché, pas encore de tarif publié.</p>
+    <p class="note">Prix pour 2 nuits. Numéro blanc : à faire en voiture (bouton « Environs » sur la carte). « Prix réel » : relevé sur Airbnb ou Booking le 4 décembre 2026 pour ces dates, frais compris, annulation gratuite (1 € ≈ 0,93 CHF pour le tri). « Estimation » : fourchette du marché, pas encore de tarif publié.</p>
   </div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Comparatif</h2>
   <table class="stack" id="tbl">
-    <thead><tr><th>#</th><th>Logement</th><th>Distance départ</th><th>Couchages</th><th>Sdb</th><th>2 nuits (estim.)</th><th>Points clés</th></tr></thead>
+    <thead><tr><th>#</th><th>Logement</th><th>Distance départ</th><th>Couchages</th><th>Sdb</th><th>2 nuits</th><th>Points clés</th></tr></thead>
     <tbody></tbody>
   </table>
 </div></section>
@@ -110,42 +111,10 @@ ol.q{margin:0;padding-left:22px}ol.q li{margin-bottom:6px}
   <h2>Le verdict</h2>
   <div class="verdict">
     <div class="card"><h3>1. La Moubra</h3><p>Le moins cher, et de loin : emplacement de tente, ou dortoir si vous ne voulez pas camper. À 850 m du départ, au bord du lac. Prévoir des duvets chauds : on est à 1 500 m d'altitude en septembre.</p></div>
-    <div class="card"><h3>2. Maison à Randogne (17)</h3><p>Le vrai prix le plus bas pour un logement entier : 456 € les 2 nuits, frais compris, annulation gratuite jusqu'au 9 septembre. 2 chambres, 4 lits, à ~7 min en voiture. Pas encore d'avis : à réserver sans risque, quitte à annuler.</p></div>
+    <div class="card"><h3>2. Maison à Randogne</h3><p>Le vrai prix le plus bas pour un logement entier : 456 € les 2 nuits, frais compris, annulation gratuite jusqu'au 9 septembre. 2 chambres, 4 lits, à ~7 min en voiture. Pas encore d'avis : à réserver sans risque, quitte à annuler.</p></div>
     <div class="card"><h3>3. Corfou A 5</h3><p>Si Interhome accepte 2 nuits : le moins cher des appartements bien placés, 2 salles de bain, à 2 minutes à pied du départ.</p></div>
   </div>
   <p class="note">Bella Lui paraît économique, mais elle a surtout des chambres doubles : pour 5, il faut en payer 2 ou 3. Grenon–Ycoor, le duplex et l'Helvetia sont trop chers pour ce budget.</p>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap">
-  <h2>Prix réels Airbnb et Booking, annulation gratuite</h2>
-  <p class="note" style="margin-top:0">Relevés le 4 décembre 2026 pour le 10 au 12 septembre 2027, 5 voyageurs, logement entier, filtre « annulation gratuite ». Les deux sites affichent déjà ces dates. Prix totaux, frais compris.</p>
-  <div class="scroll"><table class="stack">
-    <thead><tr><th>#</th><th>Logement</th><th>Où</th><th>2 nuits</th><th>Couchages</th><th>Annulation</th></tr></thead>
-    <tbody>
-      <tr data-n="17"><td><span class="num">17</span></td><td><a href="https://www.airbnb.fr/rooms/1225081088871610801">Airbnb « Maison à Randogne »</a></td><td>Randogne, ~7 min</td><td class="n"><b>456 €</b></td><td>2 ch., 4 lits, 1 sdb (6 voyageurs max)</td><td><span class="tag good">Gratuite jusqu'au 9 sept.</span><span class="tag bad">Pas encore d'avis</span></td></tr>
-      <tr data-n="18"><td><span class="num">18</span></td><td><a href="https://www.airbnb.fr/rooms/1090537822074301587">Airbnb « très joli appartement 5 lits »</a></td><td>Crans-Montana (adresse après réservation)</td><td class="n">651 €</td><td>1 ch. + salon : 5 lits (dont 2 gigognes), 1 sdb avec baignoire</td><td><span class="tag good">Gratuite jusqu'au 5 sept.</span><span class="tag bad">Serré</span></td></tr>
-      <tr data-n="19"><td><span class="num">19</span></td><td><a href="https://www.airbnb.fr/rooms/1703063707246796724">Maison avec vue, Mollens</a> · aussi <a href="https://www.booking.com/hotel/ch/house-with-alps-view-10-min-from-crans-montana.fr.html">sur Booking</a></td><td>Mollens, ~10 min</td><td class="n">771 € (Airbnb)<br>780 CHF (Booking)</td><td>2 ch., 7 lits, 1 sdb, 3 places de parking</td><td><span class="tag good">Gratuite jusqu'au 9 sept.</span><span class="tag good">4,86/5</span></td></tr>
-      <tr data-n="12"><td><span class="num">12</span></td><td><a href="https://www.airbnb.fr/rooms/53727122">Chalet de Bluche (le copain)</a></td><td>Bluche, ~7 min</td><td class="n">—</td><td>2 ch. + canapé-lit, 1 sdb</td><td><span class="tag bad">Dates indisponibles pour l'instant</span><span class="tag">Gratuite jusqu'à ~1 mois avant</span></td></tr>
-    </tbody>
-  </table></div>
-  <p class="note">Booking est plus cher : son logement entier le moins cher pour 5 est cette même maison de Mollens, puis on passe à plus de 1 000 CHF. Avec l'annulation gratuite, on peut réserver tout de suite et annuler sans frais si on trouve mieux.</p>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap">
-  <h2>Autour, en voiture</h2>
-  <p class="note" style="margin-top:0">Repères blancs 11 à 16 sur la carte (bouton « Environs »). Pistes à 5–25 min de route. Pas encore de prix 2027, donc pas d'estimation : à demander directement.</p>
-  <div class="scroll"><table class="stack">
-    <thead><tr><th>#</th><th>Logement</th><th>Où</th><th>Route jusqu'à Ycoor</th><th>Pour 5 ?</th><th>À savoir</th></tr></thead>
-    <tbody>
-      <tr data-n="11"><td><span class="num">11</span></td><td><a href="https://www.airbnb.fr/rooms/51627827">Airbnb « rénové à 5 min du centre »</a></td><td>Icogne</td><td class="n">~5 min</td><td>Oui : 2 ch., 4 lits, 1 sdb</td><td><span class="tag good">4,77/5 (13 avis)</span><span class="tag good">Le plus proche</span></td></tr>
-      <tr data-n="12"><td><span class="num">12</span></td><td><a href="https://www.airbnb.fr/rooms/53727122">Airbnb appartement dans un chalet en bois</a> (trouvé par un copain)</td><td>Bluche</td><td class="n">~7 min</td><td>Oui : 2 ch. (1 double, 1 simple) + canapé-lit, matelas d'appoint, 1 sdb</td><td><span class="tag good">5,0/5 (26 avis), Superhôte</span><span class="tag good">Parking gratuit</span><span class="tag good">Lave-linge, sèche-linge</span><span class="tag bad">3 vrais couchages pour 5</span></td></tr>
-      <tr data-n="13"><td><span class="num">13</span></td><td><a href="https://www.myswitzerland.com/en/accommodations/auberge-du-petit-paradis/">Auberge du Petit Paradis</a></td><td>Bluche (Randogne)</td><td class="n">~7 min</td><td>Chambres et appartements, à demander</td><td><span class="tag">+41 27 481 21 48</span><span class="tag">petit-paradis.com</span></td></tr>
-      <tr data-n="14"><td><span class="num">14</span></td><td><a href="https://www.gites.fr/gites_lens_173692.html">Appartements à Lens</a></td><td>Lens</td><td class="n">~8 min</td><td>Plusieurs 5 pers., dont un 3 ch. / 2 sdb</td><td><span class="tag">Interhome, gites.fr</span></td></tr>
-      <tr data-n="15"><td><span class="num">15</span></td><td><a href="https://www.myswitzerland.com/en/accommodations/apart-hotel-nonanteneuf-sierre/">Nonanteneuf appart-hôtel</a></td><td>Sierre</td><td class="n">~20 min</td><td>Studios pour 2 : 2 ou 3 à réserver</td><td><span class="tag good">Dès ~80 €/nuit le studio</span><span class="tag bad">Arrivée 16h–21h</span></td></tr>
-      <tr data-n="16"><td><span class="num">16</span></td><td><a href="https://www.myswitzerland.com/en/accommodations/swiss-plage/">Camping Swiss Plage</a></td><td>Salgesch</td><td class="n">~25 min</td><td>Mobil-homes et chalets à louer</td><td><span class="tag good">Plus doux qu'à 1 500 m</span><span class="tag">+41 27 455 66 08</span></td></tr>
-    </tbody>
-  </table></div>
-  <p class="note">Sierre et Salgesch sont en plaine, 1 000 m plus bas : plus de choix et souvent moins cher, mais au-delà de 10 min. Le funiculaire Sierre–Montana (12 min, toutes les 20 min environ) évite la voiture, sauf en pleine nuit : vérifier le dernier départ sur cie-smc.ch.</p>
 </div></section>
 
 <section class="band dark"><div class="wrap cols">
@@ -179,35 +148,35 @@ ol.q{margin:0;padding-left:22px}ol.q li{margin-bottom:6px}
 <script>
 {
 const D=[
- {n:1,s:"La Moubra",t:"Camping ou dortoir La Moubra",u:"https://www.campingmoubra.ch",la:46.30413,lo:7.48059,q:"Camping La Moubra, Impasse de la Plage 2, Crans-Montana",d:"~850 m",bed:"Tente, ou dortoir partagé",sdb:"Communs",p:"150–600",k:[["Le moins cher","good"],["Au bord du lac","good"],["Montée au retour","bad"],["Nuits fraîches en tente","bad"]]},
- {n:2,s:"Barzettes-Vacances",t:"Barzettes-Vacances 454 (Interhome)",u:"https://chalet.myswitzerland.com/holiday-rentals/crans-montana/barzettes-vacances-454-entree-n-14-280165",la:46.3195,lo:7.4975,ap:1,d:"~1,6 km",bed:"3 ch., 5",sdb:"1",p:"300–500",k:[["Appartement le moins cher","good"],["Parking","good"],["Loin après la course","bad"]]},
- {n:3,s:"Corfou A 5",t:"Corfou A 5 (Interhome / Maeva)",u:"https://www.interhome.co.uk/switzerland/valais/crans-montana/apartment-corfou-a-5-ch3962.295.2",la:46.3112,lo:7.4815,ap:1,d:"~130 m",bed:"2 ch., 5",sdb:"2",p:"400–800",k:[["90 m², vue lac","good"],["Très proche","good"],["Souvent à la semaine","bad"]]},
- {n:4,s:"Condo",t:"Airbnb condo central",u:"https://www.airbnb.fr/rooms/53579550",d:"« central »",bed:"2 ch. + canapé-lit, 5",sdb:"1",p:"500–900",k:[["Parking intérieur","good"],["53 m², serré","bad"]]},
- {n:5,s:"Barzettes Airbnb",t:"Airbnb Barzettes, pied de télécabine",u:"https://www.airbnb.fr/rooms/51481565",la:46.3206,lo:7.4988,ap:1,d:"~1,8 km",bed:"2 ch., 5",sdb:"1",p:"500–900",k:[["Superhôte","good"],["Loin après la course","bad"]]},
- {n:6,s:"Merises 20",t:"Merises 20 (Maeva)",u:"https://www.maeva.com/fr-fr/pages/fiche.php?id=1226871",la:46.3128,lo:7.4810,ap:1,d:"~150 m",bed:"2 ch. + canapé-lit, 5",sdb:"2",p:"600–1 000",k:[["Bus Ycoor à 200 m","good"],["Un enfant au salon","bad"]]},
- {n:7,s:"Helvetia Intergolf",t:"Aparthotel Helvetia Intergolf",u:"https://www.helvetia-intergolf.ch",la:46.31028,lo:7.48361,q:"Hotel Helvetia Intergolf, Rte de la Moubra 8, Crans-Montana",d:"~320 m",bed:"2 ch. + lit pliant",sdb:"2",p:"650–1 000",k:[["Piscine, sauna","good"],["Check-out 11h","bad"]]},
- {n:8,s:"Bella Lui",t:"Auberge de jeunesse Bella Lui",u:"https://www.crans-montana.ch/en/youth_hostel",la:46.31056,lo:7.47361,q:"Youth Hostel Crans-Montana, Route du Zotzet 8, Crans-Montana",d:"~500 m",bed:"Chambres doubles, 2 ou 3",sdb:"Privées",p:"800–1 100",k:[["Vue, terrasses","good"],["Plusieurs chambres à payer","bad"],["Parking 10 CHF/jour","bad"]]},
- {n:9,s:"Grenon–Ycoor",t:"Airbnb 120 m², entre Grenon et Ycoor",u:"https://www.airbnb.fr/rooms/44470735",la:46.3108,lo:7.4778,ap:1,d:"~190 m",bed:"3 ch., jusqu'à 9",sdb:"2",p:"1 000–1 800",k:[["Le mieux placé","good"],["Trop grand, trop cher","bad"]]},
- {n:10,s:"Duplex",t:"Airbnb duplex 3 chambres",u:"https://www.airbnb.fr/rooms/21158642",d:"non précisé",bed:"3 ch., 6",sdb:"2",p:"1 000–1 800",k:[["Départ jusqu'à midi","good"],["Trop cher","bad"]]}
-];
-const E=[
- {n:11,s:"Icogne",la:46.2908,lo:7.4391,ap:1},
- {n:12,s:"Chalet Bluche",la:46.3092,lo:7.4962,ap:1},
- {n:13,s:"Petit Paradis",la:46.30936,lo:7.49540},
- {n:14,s:"Lens",la:46.2799,lo:7.4462,ap:1},
- {n:15,s:"Nonanteneuf",la:46.28765,lo:7.52075},
- {n:16,s:"Swiss Plage",la:46.30048,lo:7.56494},
- {n:17,s:"Randogne 456 €",la:46.3116,lo:7.5017,ap:1},
- {n:19,s:"Mollens 771 €",la:46.3154,lo:7.5201,ap:1}
-];
+ {s:"La Moubra",t:"Camping ou dortoir La Moubra",u:"https://www.campingmoubra.ch",la:46.30413,lo:7.48059,q:"Camping La Moubra, Impasse de la Plage 2, Crans-Montana",d:"~850 m à pied",bed:"Tente, ou dortoir partagé",sdb:"Communs",p:"150–600 CHF",key:150,k:[["Le moins cher","good"],["Au bord du lac","good"],["Montée au retour","bad"],["Nuits fraîches en tente","bad"]]},
+ {s:"Barzettes-Vacances",t:"Barzettes-Vacances 454 (Interhome)",u:"https://chalet.myswitzerland.com/holiday-rentals/crans-montana/barzettes-vacances-454-entree-n-14-280165",la:46.3195,lo:7.4975,ap:1,d:"~1,6 km à pied",bed:"3 ch., 5",sdb:"1",p:"300–500 CHF",key:300,k:[["Parking","good"],["Loin après la course","bad"]]},
+ {s:"Corfou A 5",t:"Corfou A 5 (Interhome / Maeva)",u:"https://www.interhome.co.uk/switzerland/valais/crans-montana/apartment-corfou-a-5-ch3962.295.2",la:46.3112,lo:7.4815,ap:1,d:"~130 m à pied",bed:"2 ch., 5",sdb:"2",p:"400–800 CHF",key:400,k:[["90 m², vue lac","good"],["Très proche","good"],["Souvent à la semaine","bad"]]},
+ {s:"Randogne",t:"Airbnb Maison à Randogne",u:"https://www.airbnb.fr/rooms/1225081088871610801",la:46.3116,lo:7.5017,ap:1,car:1,q:"Randogne, Crans-Montana",d:"~7 min en voiture",bed:"2 ch., 4 lits (6 voyageurs max)",sdb:"1",p:"456 €",key:424,real:1,k:[["Annulation gratuite jusqu'au 9 sept.","good"],["Pas encore d'avis","bad"]]},
+ {s:"Condo",t:"Airbnb condo central",u:"https://www.airbnb.fr/rooms/53579550",d:"« central »",bed:"2 ch. + canapé-lit, 5",sdb:"1",p:"500–900 CHF",key:500,k:[["Parking intérieur","good"],["53 m², serré","bad"]]},
+ {s:"Barzettes Airbnb",t:"Airbnb Barzettes, pied de télécabine",u:"https://www.airbnb.fr/rooms/51481565",la:46.3206,lo:7.4988,ap:1,d:"~1,8 km à pied",bed:"2 ch., 5",sdb:"1",p:"500–900 CHF",key:501,k:[["Superhôte","good"],["Loin après la course","bad"]]},
+ {s:"Merises 20",t:"Merises 20 (Maeva)",u:"https://www.maeva.com/fr-fr/pages/fiche.php?id=1226871",la:46.3128,lo:7.4810,ap:1,d:"~150 m à pied",bed:"2 ch. + canapé-lit, 5",sdb:"2",p:"600–1 000 CHF",key:600,k:[["Bus Ycoor à 200 m","good"],["Un enfant au salon","bad"]]},
+ {s:"5 lits Crans",t:"Airbnb appartement 5 lits, Crans-Montana",u:"https://www.airbnb.fr/rooms/1090537822074301587",d:"Crans-Montana, adresse après réservation",bed:"1 ch. + salon, 5 lits (dont 2 gigognes)",sdb:"1",p:"651 €",key:605,real:1,k:[["Annulation gratuite jusqu'au 5 sept.","good"],["Serré","bad"]]},
+ {s:"Helvetia Intergolf",t:"Aparthotel Helvetia Intergolf",u:"https://www.helvetia-intergolf.ch",la:46.31028,lo:7.48361,q:"Hotel Helvetia Intergolf, Rte de la Moubra 8, Crans-Montana",d:"~320 m à pied",bed:"2 ch. + lit pliant",sdb:"2",p:"650–1 000 CHF",key:650,k:[["Piscine, sauna","good"],["Check-out 11h","bad"]]},
+ {s:"Mollens",t:"Maison avec vue, Mollens (Airbnb ; Booking 780 CHF)",u:"https://www.airbnb.fr/rooms/1703063707246796724",la:46.3154,lo:7.5201,ap:1,car:1,q:"Mollens, Crans-Montana",d:"~10 min en voiture",bed:"2 ch., 7 lits, 3 places de parking",sdb:"1",p:"771 €",key:717,real:1,k:[["Annulation gratuite jusqu'au 9 sept.","good"],["4,86/5","good"]]},
+ {s:"Lens Booking",t:"Charmant appartement Lens (Booking)",u:"https://www.booking.com/hotel/ch/charmant-appartement-lens-crans-montana.fr.html",la:46.2799,lo:7.4462,ap:1,car:1,q:"Lens, Valais",d:"~8 min en voiture",bed:"1 ch. + salon, 5 lits (superposés, canapés-lits)",sdb:"1",p:"750 CHF",key:750,real:1,k:[["Annulation gratuite","good"],["8,3/10","good"],["60 m²","bad"]]},
+ {s:"Bella Lui",t:"Auberge de jeunesse Bella Lui",u:"https://www.crans-montana.ch/en/youth_hostel",la:46.31056,lo:7.47361,q:"Youth Hostel Crans-Montana, Route du Zotzet 8, Crans-Montana",d:"~500 m à pied",bed:"Chambres doubles, 2 ou 3",sdb:"Privées",p:"800–1 100 CHF",key:800,k:[["Vue, terrasses","good"],["Plusieurs chambres à payer","bad"]]},
+ {s:"Grenon–Ycoor",t:"Airbnb 120 m², entre Grenon et Ycoor",u:"https://www.airbnb.fr/rooms/44470735",la:46.3108,lo:7.4778,ap:1,d:"~190 m à pied",bed:"3 ch., jusqu'à 9",sdb:"2",p:"1 000–1 800 CHF",key:1000,k:[["Le mieux placé","good"],["Trop cher","bad"]]},
+ {s:"Duplex",t:"Airbnb duplex 3 chambres",u:"https://www.airbnb.fr/rooms/21158642",d:"non précisé",bed:"3 ch., 6",sdb:"2",p:"1 000–1 800 CHF",key:1001,k:[["Trop cher","bad"]]},
+ {s:"Chalet Bluche",t:"Chalet de Bluche (le copain)",u:"https://www.airbnb.fr/rooms/53727122",la:46.3092,lo:7.4962,ap:1,car:1,q:"Bluche, Crans-Montana",d:"~7 min en voiture",bed:"2 ch. (1 double, 1 simple) + canapé-lit",sdb:"1",p:"dates indispo.",key:90001,k:[["5,0/5 (26 avis)","good"],["Parking, lave-linge","good"],["Annulation gratuite jusqu'au 11 août","good"],["Septembre 2027 pas ouvert","bad"]]},
+ {s:"Icogne",t:"Airbnb appartement rénové, Icogne",u:"https://www.airbnb.fr/rooms/51627827",la:46.2908,lo:7.4391,ap:1,car:1,q:"Icogne, Valais",d:"~5 min en voiture",bed:"2 ch., 4 lits",sdb:"1",p:"dates indispo.",key:90002,k:[["4,77/5","good"],["Septembre 2027 pas ouvert","bad"]]},
+ {s:"Petit Paradis",t:"Auberge du Petit Paradis",u:"https://www.myswitzerland.com/en/accommodations/auberge-du-petit-paradis/",la:46.30936,lo:7.49540,car:1,q:"Auberge du Petit Paradis, Rue Saint-François 1, Bluche",d:"~7 min en voiture",bed:"Chambres et appartements",sdb:"?",p:"à demander",key:90003,k:[["+41 27 481 21 48","good"],["Pas sur Booking","bad"]]},
+ {s:"Nonanteneuf",t:"Nonanteneuf appart-hôtel, Sierre",u:"https://www.booking.com/hotel/ch/nonanteneuf-sierre.fr.html",la:46.28765,lo:7.52075,car:1,q:"Nonanteneuf, Route de Sion 38, Sierre",d:"~20 min en voiture",bed:"Studios pour 2 : 2 ou 3",sdb:"1 par studio",p:"complet",key:90004,k:[["Complet sur Booking pour ces dates","bad"]]},
+ {s:"Swiss Plage",t:"Camping Swiss Plage, Salgesch",u:"https://www.myswitzerland.com/en/accommodations/swiss-plage/",la:46.30048,lo:7.56494,car:1,q:"Camping Swiss Plage, Salgesch",d:"~25 min en voiture",bed:"Mobil-homes et chalets",sdb:"?",p:"à demander",key:90005,k:[["Plus doux qu'à 1 500 m","good"],["+41 27 455 66 08","good"]]}
+].sort((a,b)=>a.key-b.key);
+D.forEach((o,i)=>o.n=i+1);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const X=lo=>(lo-7.470)*50000, Y=la=>(46.316-la)*72200, M=0.649;
 const YC={la:46.31169,lo:7.47994}, YX=X(YC.lo), YY=Y(YC.la);
 const DEST="Place d'Ycoor, Crans-Montana";
 const gm=o=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(o.q||(o.la+","+o.lo));
 const gw=o=>"https://www.google.com/maps/dir/?api=1&travelmode=walking&origin="+encodeURIComponent(o.q||(o.la+","+o.lo))+"&destination="+encodeURIComponent(DEST);
-const onMap=D.filter(o=>o.la&&X(o.lo)<1000&&Y(o.la)>0&&Y(o.la)<940);
-const off=D.filter(o=>o.la&&!onMap.includes(o));
+const onMap=D.filter(o=>o.la&&!o.car&&X(o.lo)<1000&&Y(o.la)>0&&Y(o.la)<940);
+const off=D.filter(o=>o.la&&!o.car&&!onMap.includes(o));
 const lab={9:[0,"middle",58],8:[0,"middle",58]};
 const pins=onMap.map(o=>{const x=X(o.lo),y=Y(o.la),[dx,an,dy]=lab[o.n]||[34,"start",0];
  return `<g class="pin" data-n="${o.n}" tabindex="0" role="button" aria-label="${esc(o.t)}">
@@ -238,17 +207,10 @@ ${pins}${offs}
 <g transform="translate(40,60)"><path d="M0 -30 L12 10 L0 3 L-12 10 Z" fill="var(--ink)"/><text y="36" text-anchor="middle" font-size="18" fill="var(--ink)" font-family="Barlow Condensed" font-weight="700">N</text></g>
 </svg>`;
 };
-const links=o=>o.la?`<span class="gl"><a href="${gm(o)}">Google Maps</a> · <a href="${gw(o)}">À pied jusqu'au départ</a></span>`:`<span class="gl">Adresse sur demande à l'hôte</span>`;
-const X2=[
- {n:17,t:"Airbnb Maison à Randogne",d:"~7 min en voiture",sdb:"1",p:"456 €",real:1,key:425,q:"Randogne, Crans-Montana",la:46.3116,lo:7.5017},
- {n:18,t:"Airbnb appartement 5 lits, Crans-Montana",d:"adresse après réservation",sdb:"1",p:"651 €",real:1,key:605},
- {n:19,t:"Maison avec vue, Mollens (Airbnb / Booking)",d:"~10 min en voiture",sdb:"1",p:"771 €",real:1,key:717,q:"Mollens, Crans-Montana",la:46.3154,lo:7.5201},
- {n:12,t:"Chalet de Bluche (le copain)",d:"~7 min en voiture",sdb:"1",p:"dates indispo.",key:99999,q:"Bluche, Crans-Montana",la:46.3092,lo:7.4962}
-];
-const ALL=D.map(o=>({...o,key:parseInt(o.p.replace(/\s/g,'')),p:o.p+" CHF"})).concat(X2).sort((a,b)=>a.key-b.key);
-const pr=o=>`<span class="price">${esc(o.p)}${o.real?'<small class="real">prix réel</small>':(o.key<99999?'<small class="est">estimation</small>':'')}</span>`;
-document.getElementById('list').innerHTML=ALL.map(o=>`<li><button data-n="${o.n}"><span class="num">${o.n}</span><span><b>${esc(o.t)}</b><small>${esc(o.d)}${o.n<=10?' du départ':''} · ${esc(o.sdb)} sdb</small></span>${pr(o)}</button>${links(o)}</li>`).join('');
-document.querySelector('#tbl tbody').innerHTML=D.map(o=>`<tr data-n="${o.n}"><td>${o.n}</td><td><a href="${esc(o.u)}">${esc(o.t)}</a></td><td class="n">${esc(o.d)}</td><td>${esc(o.bed)}</td><td class="n">${esc(o.sdb)}</td><td class="n">${esc(o.p)} CHF</td><td>${o.k.map(([t,c])=>`<span class="tag ${c}">${esc(t)}</span>`).join('')}</td></tr>`).join('');
+const links=o=>o.la?`<span class="gl"><a href="${gm(o)}">Google Maps</a> · <a href="${gw(o)}">${o.car?'Itinéraire':'À pied'} jusqu'au départ</a></span>`:`<span class="gl">Adresse sur demande à l'hôte</span>`;
+const pr=o=>`<span class="price">${esc(o.p)}${o.real?'<small class="real">prix réel</small>':(o.key<90000?'<small class="est">estimation</small>':'')}</span>`;
+document.getElementById('list').innerHTML=D.map(o=>`<li><button data-n="${o.n}"><span class="num${o.car?' car':''}">${o.n}</span><span><b>${esc(o.t)}</b><small>${esc(o.d)} · ${esc(o.sdb)} sdb</small></span>${pr(o)}</button>${links(o)}</li>`).join('');
+document.querySelector('#tbl tbody').innerHTML=D.map(o=>`<tr data-n="${o.n}"><td>${o.n}</td><td><a href="${esc(o.u)}">${esc(o.t)}</a></td><td class="n">${esc(o.d)}</td><td>${esc(o.bed)}</td><td class="n">${esc(o.sdb)}</td><td class="n">${esc(o.p)}${o.real?' ✓':''}</td><td>${o.k.map(([t,c])=>`<span class="tag ${c}">${esc(t)}</span>`).join('')}</td></tr>`).join('');
 const sel=n=>{document.querySelectorAll('[data-n]').forEach(e=>e.classList.toggle('on',e.dataset.n==n));};
 document.addEventListener('click',e=>{const t=e.target.closest('.pin,.lpin,.list button,tr[data-n]');if(t){sel(t.dataset.n);const li=document.querySelector('.list button[data-n="'+t.dataset.n+'"]');if(t.classList.contains('pin')&&li)li.scrollIntoView({block:'nearest',behavior:'smooth'});}});
 document.addEventListener('keydown',e=>{const t=e.target.closest('.pin');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel(t.dataset.n);}});
@@ -269,12 +231,11 @@ const initMap=()=>{
   L.circle([YC.la,YC.lo],{radius:500,color:'#1a1a1a',weight:1,dashArray:'6 8',fill:false}).addTo(m);
   L.marker([YC.la,YC.lo],{icon:L.divIcon({className:'',html:'<div class="lstart"></div>',iconSize:[26,26],iconAnchor:[13,13]})}).bindTooltip('Départ Wild 110 · Place d\'Ycoor',{direction:'top',offset:[0,-14]}).addTo(m);
   const pts=[[YC.la,YC.lo]];
-  D.filter(o=>o.la).forEach(o=>{if(o.la<46.318)pts.push([o.la,o.lo]);
-   L.marker([o.la,o.lo],{icon:L.divIcon({className:'',html:`<div class="lpin" data-n="${o.n}"><b>${o.n}</b><span>${esc(o.s)}${o.ap?' ~':''}</span></div>`,iconSize:null,iconAnchor:[17,17]})}).addTo(m);});
-  E.forEach(o=>L.marker([o.la,o.lo],{icon:L.divIcon({className:'',html:`<div class="lpin env" data-n="${o.n}"><b>${o.n}</b><span>${esc(o.s)}${o.ap?' ~':''}</span></div>`,iconSize:null,iconAnchor:[17,17]})}).addTo(m));
-  const all=pts.concat(E.map(o=>[o.la,o.lo]));
+  const all=[[YC.la,YC.lo]];
+  D.filter(o=>o.la).forEach(o=>{all.push([o.la,o.lo]);if(!o.car&&o.la<46.318)pts.push([o.la,o.lo]);
+   L.marker([o.la,o.lo],{icon:L.divIcon({className:'',html:`<div class="lpin${o.car?' env':''}" data-n="${o.n}"><b>${o.n}</b><span>${esc(o.s)}${o.ap?' ~':''}</span></div>`,iconSize:null,iconAnchor:[17,17]})}).addTo(m);});
   const C=L.control({position:'topright'});
-  C.onAdd=()=>{const d=L.DomUtil.create('div','mapbtn');d.innerHTML='<button type="button" data-v="c" class="on">Crans-Montana</button><button type="button" data-v="e">Environs (11–19)</button>';L.DomEvent.disableClickPropagation(d);
+  C.onAdd=()=>{const d=L.DomUtil.create('div','mapbtn');d.innerHTML='<button type="button" data-v="c" class="on">Crans-Montana</button><button type="button" data-v="e">Environs (en voiture)</button>';L.DomEvent.disableClickPropagation(d);
    d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;d.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));m.fitBounds(b.dataset.v==='e'?all:pts,{padding:[40,40]});});return d;};
   C.addTo(m);
   m.fitBounds(pts,{padding:[40,40]});
