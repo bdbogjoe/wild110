@@ -39,6 +39,9 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3vw,34px);margin-botto
 .lpin span{display:none;font-family:"Barlow Condensed";font-weight:700;font-size:17px;color:#18232b;background:#fffd;padding:1px 6px}
 .lpin.on span,.lpin:hover span{display:inline}
 .leaflet-marker-icon:has(.lpin.on){z-index:9999!important}
+.list button.hl{border:2px solid #c4472d;background:color-mix(in srgb,#c4472d 14%,var(--panel))}.list button.hl .num{background:#c4472d;color:#fff;box-shadow:none}.list button.hl b{color:#c4472d}
+tr.hl td{background:color-mix(in srgb,#c4472d 14%,transparent)}tr.hl td a{color:#c4472d}
+.lpin.hl b{background:#c4472d!important;color:#fff!important;border-color:#fff!important}.lpin.hl span{display:inline;color:#c4472d}
 .lpin.env b{background:#fff;color:#1d2b36;border-color:#1d2b36}.mapbtn{display:flex;gap:6px}.mapbtn button{font:700 15px 'Barlow Condensed',sans-serif;padding:6px 10px;border:2px solid #1a1a1a;background:#fff;color:#1a1a1a;cursor:pointer}.mapbtn button.on{background:#f5c400}
 .lpin.on b{background:#f5c400;color:#1a1a1a;border-color:#1a1a1a}
 .lstart{width:26px;height:26px;background:#f5c400;border:3px solid #1a1a1a;transform:rotate(45deg);box-shadow:0 1px 4px #0006}
@@ -162,7 +165,7 @@ const D=[
  {s:"Bella Lui",t:"Auberge de jeunesse Bella Lui",u:"https://www.crans-montana.ch/en/youth_hostel",la:46.31056,lo:7.47361,q:"Youth Hostel Crans-Montana, Route du Zotzet 8, Crans-Montana",d:"~500 m à pied",bed:"Chambres doubles, 2 ou 3",sdb:"Privées",p:"800–1 100 CHF",key:800,k:[["Vue, terrasses","good"],["Plusieurs chambres à payer","bad"]]},
  {s:"Grenon–Ycoor",t:"Airbnb 120 m², entre Grenon et Ycoor",u:"https://www.airbnb.fr/rooms/44470735",la:46.3108,lo:7.4778,ap:1,d:"~190 m à pied",bed:"3 ch., jusqu'à 9",sdb:"2",p:"1 000–1 800 CHF",key:1000,k:[["Le mieux placé","good"],["Trop cher","bad"]]},
  {s:"Duplex",t:"Airbnb duplex 3 chambres",u:"https://www.airbnb.fr/rooms/21158642",d:"non précisé",bed:"3 ch., 6",sdb:"2",p:"1 000–1 800 CHF",key:1001,k:[["Trop cher","bad"]]},
- {s:"Chalet Bluche",t:"Chalet de Bluche (le copain)",u:"https://www.airbnb.fr/rooms/53727122",la:46.3092,lo:7.4962,ap:1,car:1,q:"Bluche, Crans-Montana",d:"~7 min en voiture",bed:"2 ch. (1 double, 1 simple) + canapé-lit",sdb:"1",p:"dates indispo.",key:90001,k:[["5,0/5 (26 avis)","good"],["Parking, lave-linge","good"],["Annulation gratuite jusqu'au 11 août","good"],["Septembre 2027 pas ouvert","bad"]]},
+ {s:"Chalet Bluche",hl:1,t:"Chalet de Bluche (le copain)",u:"https://www.airbnb.fr/rooms/53727122",la:46.3092,lo:7.4962,ap:1,car:1,q:"Bluche, Crans-Montana",d:"~7 min en voiture",bed:"2 ch. (1 double, 1 simple) + canapé-lit",sdb:"1",p:"dates indispo.",key:90001,k:[["5,0/5 (26 avis)","good"],["Parking, lave-linge","good"],["Annulation gratuite jusqu'au 11 août","good"],["Septembre 2027 pas ouvert","bad"]]},
  {s:"Icogne",t:"Airbnb appartement rénové, Icogne",u:"https://www.airbnb.fr/rooms/51627827",la:46.2908,lo:7.4391,ap:1,car:1,q:"Icogne, Valais",d:"~5 min en voiture",bed:"2 ch., 4 lits",sdb:"1",p:"dates indispo.",key:90002,k:[["4,77/5","good"],["Septembre 2027 pas ouvert","bad"]]},
  {s:"Petit Paradis",t:"Auberge du Petit Paradis",u:"https://www.myswitzerland.com/en/accommodations/auberge-du-petit-paradis/",la:46.30936,lo:7.49540,car:1,q:"Auberge du Petit Paradis, Rue Saint-François 1, Bluche",d:"~7 min en voiture",bed:"Chambres et appartements",sdb:"?",p:"à demander",key:90003,k:[["+41 27 481 21 48","good"],["Pas sur Booking","bad"]]},
  {s:"Nonanteneuf",t:"Nonanteneuf appart-hôtel, Sierre",u:"https://www.booking.com/hotel/ch/nonanteneuf-sierre.fr.html",la:46.28765,lo:7.52075,car:1,q:"Nonanteneuf, Route de Sion 38, Sierre",d:"~20 min en voiture",bed:"Studios pour 2 : 2 ou 3",sdb:"1 par studio",p:"complet",key:90004,k:[["Complet sur Booking pour ces dates","bad"]]},
@@ -209,8 +212,8 @@ ${pins}${offs}
 };
 const links=o=>o.la?`<span class="gl"><a href="${gm(o)}">Google Maps</a> · <a href="${gw(o)}">${o.car?'Itinéraire':'À pied'} jusqu'au départ</a></span>`:`<span class="gl">Adresse sur demande à l'hôte</span>`;
 const pr=o=>`<span class="price">${esc(o.p)}${o.real?'<small class="real">prix réel</small>':(o.key<90000?'<small class="est">estimation</small>':'')}</span>`;
-document.getElementById('list').innerHTML=D.map(o=>`<li><button data-n="${o.n}"><span class="num${o.car?' car':''}">${o.n}</span><span><b>${esc(o.t)}</b><small>${esc(o.d)}${o.sdb!=='?'?' · sdb : '+esc(o.sdb):''}</small></span>${pr(o)}</button>${links(o)}</li>`).join('');
-document.querySelector('#tbl tbody').innerHTML=D.map(o=>`<tr data-n="${o.n}"><td>${o.n}</td><td><a href="${esc(o.u)}">${esc(o.t)}</a></td><td class="n">${esc(o.d)}</td><td>${esc(o.bed)}</td><td class="n">${esc(o.sdb)}</td><td class="n">${esc(o.p)}${o.real?' ✓':''}</td><td>${o.k.map(([t,c])=>`<span class="tag ${c}">${esc(t)}</span>`).join('')}</td></tr>`).join('');
+document.getElementById('list').innerHTML=D.map(o=>`<li><button data-n="${o.n}"${o.hl?' class="hl"':''}><span class="num${o.car?' car':''}">${o.n}</span><span><b>${esc(o.t)}</b><small>${esc(o.d)}${o.sdb!=='?'?' · sdb : '+esc(o.sdb):''}</small></span>${pr(o)}</button>${links(o)}</li>`).join('');
+document.querySelector('#tbl tbody').innerHTML=D.map(o=>`<tr data-n="${o.n}"${o.hl?' class="hl"':''}><td>${o.n}</td><td><a href="${esc(o.u)}">${esc(o.t)}</a></td><td class="n">${esc(o.d)}</td><td>${esc(o.bed)}</td><td class="n">${esc(o.sdb)}</td><td class="n">${esc(o.p)}${o.real?' ✓':''}</td><td>${o.k.map(([t,c])=>`<span class="tag ${c}">${esc(t)}</span>`).join('')}</td></tr>`).join('');
 const sel=n=>{document.querySelectorAll('[data-n]').forEach(e=>e.classList.toggle('on',e.dataset.n==n));};
 document.addEventListener('click',e=>{const t=e.target.closest('.pin,.lpin,.list button,tr[data-n]');if(t){sel(t.dataset.n);const li=document.querySelector('.list button[data-n="'+t.dataset.n+'"]');if(t.classList.contains('pin')&&li)li.scrollIntoView({block:'nearest',behavior:'smooth'});}});
 document.addEventListener('keydown',e=>{const t=e.target.closest('.pin');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel(t.dataset.n);}});
@@ -233,7 +236,7 @@ const initMap=()=>{
   const pts=[[YC.la,YC.lo]];
   const all=[[YC.la,YC.lo]];
   D.filter(o=>o.la).forEach(o=>{all.push([o.la,o.lo]);if(!o.car&&o.la<46.318)pts.push([o.la,o.lo]);
-   L.marker([o.la,o.lo],{icon:L.divIcon({className:'',html:`<div class="lpin${o.car?' env':''}" data-n="${o.n}"><b>${o.n}</b><span>${esc(o.s)}${o.ap?' ~':''}</span></div>`,iconSize:null,iconAnchor:[17,17]})}).addTo(m);});
+   L.marker([o.la,o.lo],{icon:L.divIcon({className:'',html:`<div class="lpin${o.car?' env':''}${o.hl?' hl':''}" data-n="${o.n}"><b>${o.n}</b><span>${esc(o.s)}${o.ap?' ~':''}</span></div>`,iconSize:null,iconAnchor:[17,17]})}).addTo(m);});
   const C=L.control({position:'topright'});
   C.onAdd=()=>{const d=L.DomUtil.create('div','mapbtn');d.innerHTML='<button type="button" data-v="c" class="on">Crans-Montana</button><button type="button" data-v="e">Environs (en voiture)</button>';L.DomEvent.disableClickPropagation(d);
    d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;d.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));m.fitBounds(b.dataset.v==='e'?all:pts,{padding:[40,40]});});return d;};
