@@ -52,6 +52,7 @@ h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3vw,34px);margin-botto
 .list button.on{border-color:var(--sign);box-shadow:inset 5px 0 0 var(--sign)}
 .num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--slate);color:var(--bg);font-family:"Barlow Condensed";font-weight:700;font-size:19px}
 .list b{display:block;font-weight:600;line-height:1.25}.list small{color:var(--soft)}
+.price small{display:block;font:600 12px Barlow,sans-serif;text-align:right}.price small.real{color:#3f8f5a}.price small.est{color:var(--soft)}
 .price{font-family:"Barlow Condensed";font-weight:700;font-size:19px;white-space:nowrap;text-align:right}
 .note{color:var(--soft);font-size:14px;margin-top:10px}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -91,9 +92,9 @@ ol.q{margin:0;padding-left:22px}ol.q li{margin-bottom:6px}
     <p class="note">Le bouton jaune ouvre la vraie carte : départ (A), puis La Moubra, Bella Lui, Corfou, Merises, Helvetia et Barzettes-Vacances (B à G). Ouverte depuis le fichier ou un hébergeur classique, la carte ci-dessus est une vraie carte OpenStreetMap ; sur claude.ai, qui bloque les fonds de carte, elle se replie sur un schéma à l'échelle. Les annonces Airbnb et d'agence ne donnent l'adresse exacte qu'après réservation : leurs repères (marqués ~) sont approximatifs. La Place d'Ycoor et l'Helvetia Intergolf sont placés exactement.</p>
   </div>
   <div>
-    <h2>Les 10 options, du moins cher au plus cher</h2>
+    <h2>Toutes les options, du moins cher au plus cher</h2>
     <ul class="list" id="list"></ul>
-    <p class="note">Prix : estimation pour 2 nuits, week-end de course. Aucun site n'affiche encore de tarif pour septembre 2027.</p>
+    <p class="note">Prix pour 2 nuits. « Prix réel » : relevé sur Airbnb ou Booking le 4 décembre 2026 pour ces dates, frais compris, annulation gratuite (1 € ≈ 0,93 CHF pour le tri). « Estimation » : fourchette du marché, pas encore de tarif publié.</p>
   </div>
 </div></section>
 
@@ -238,7 +239,15 @@ ${pins}${offs}
 </svg>`;
 };
 const links=o=>o.la?`<span class="gl"><a href="${gm(o)}">Google Maps</a> · <a href="${gw(o)}">À pied jusqu'au départ</a></span>`:`<span class="gl">Adresse sur demande à l'hôte</span>`;
-document.getElementById('list').innerHTML=D.map(o=>`<li><button data-n="${o.n}"><span class="num">${o.n}</span><span><b>${esc(o.t)}</b><small>${esc(o.d)} du départ · ${esc(o.sdb)} sdb</small></span><span class="price">${esc(o.p)} CHF</span></button>${links(o)}</li>`).join('');
+const X2=[
+ {n:17,t:"Airbnb Maison à Randogne",d:"~7 min en voiture",sdb:"1",p:"456 €",real:1,key:425,q:"Randogne, Crans-Montana",la:46.3116,lo:7.5017},
+ {n:18,t:"Airbnb appartement 5 lits, Crans-Montana",d:"adresse après réservation",sdb:"1",p:"651 €",real:1,key:605},
+ {n:19,t:"Maison avec vue, Mollens (Airbnb / Booking)",d:"~10 min en voiture",sdb:"1",p:"771 €",real:1,key:717,q:"Mollens, Crans-Montana",la:46.3154,lo:7.5201},
+ {n:12,t:"Chalet de Bluche (le copain)",d:"~7 min en voiture",sdb:"1",p:"dates indispo.",key:99999,q:"Bluche, Crans-Montana",la:46.3092,lo:7.4962}
+];
+const ALL=D.map(o=>({...o,key:parseInt(o.p.replace(/\s/g,'')),p:o.p+" CHF"})).concat(X2).sort((a,b)=>a.key-b.key);
+const pr=o=>`<span class="price">${esc(o.p)}${o.real?'<small class="real">prix réel</small>':(o.key<99999?'<small class="est">estimation</small>':'')}</span>`;
+document.getElementById('list').innerHTML=ALL.map(o=>`<li><button data-n="${o.n}"><span class="num">${o.n}</span><span><b>${esc(o.t)}</b><small>${esc(o.d)}${o.n<=10?' du départ':''} · ${esc(o.sdb)} sdb</small></span>${pr(o)}</button>${links(o)}</li>`).join('');
 document.querySelector('#tbl tbody').innerHTML=D.map(o=>`<tr data-n="${o.n}"><td>${o.n}</td><td><a href="${esc(o.u)}">${esc(o.t)}</a></td><td class="n">${esc(o.d)}</td><td>${esc(o.bed)}</td><td class="n">${esc(o.sdb)}</td><td class="n">${esc(o.p)} CHF</td><td>${o.k.map(([t,c])=>`<span class="tag ${c}">${esc(t)}</span>`).join('')}</td></tr>`).join('');
 const sel=n=>{document.querySelectorAll('[data-n]').forEach(e=>e.classList.toggle('on',e.dataset.n==n));};
 document.addEventListener('click',e=>{const t=e.target.closest('.pin,.lpin,.list button,tr[data-n]');if(t){sel(t.dataset.n);const li=document.querySelector('.list button[data-n="'+t.dataset.n+'"]');if(t.classList.contains('pin')&&li)li.scrollIntoView({block:'nearest',behavior:'smooth'});}});
