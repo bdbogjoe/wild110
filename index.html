@@ -116,6 +116,21 @@ ol.q{margin:0;padding-left:22px}ol.q li{margin-bottom:6px}
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Prix réels Airbnb et Booking, annulation gratuite</h2>
+  <p class="note" style="margin-top:0">Relevés le 4 décembre 2026 pour le 10 au 12 septembre 2027, 5 voyageurs, logement entier, filtre « annulation gratuite ». Les deux sites affichent déjà ces dates. Prix totaux, frais compris.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>#</th><th>Logement</th><th>Où</th><th>2 nuits</th><th>Couchages</th><th>Annulation</th></tr></thead>
+    <tbody>
+      <tr data-n="17"><td><span class="num">17</span></td><td><a href="https://www.airbnb.fr/rooms/1225081088871610801">Airbnb « Maison à Randogne »</a></td><td>Randogne, ~7 min</td><td class="n"><b>456 €</b></td><td>2 ch., 4 lits, 1 sdb (6 voyageurs max)</td><td><span class="tag good">Gratuite jusqu'au 9 sept.</span><span class="tag bad">Pas encore d'avis</span></td></tr>
+      <tr data-n="18"><td><span class="num">18</span></td><td><a href="https://www.airbnb.fr/rooms/1090537822074301587">Airbnb « très joli appartement 5 lits »</a></td><td>Crans-Montana (adresse après réservation)</td><td class="n">651 €</td><td>1 ch. + salon : 5 lits (dont 2 gigognes), 1 sdb avec baignoire</td><td><span class="tag good">Gratuite jusqu'au 5 sept.</span><span class="tag bad">Serré</span></td></tr>
+      <tr data-n="19"><td><span class="num">19</span></td><td><a href="https://www.airbnb.fr/rooms/1703063707246796724">Maison avec vue, Mollens</a> · aussi <a href="https://www.booking.com/hotel/ch/house-with-alps-view-10-min-from-crans-montana.fr.html">sur Booking</a></td><td>Mollens, ~10 min</td><td class="n">771 € (Airbnb)<br>780 CHF (Booking)</td><td>2 ch., 7 lits, 1 sdb, 3 places de parking</td><td><span class="tag good">Gratuite jusqu'au 9 sept.</span><span class="tag good">4,86/5</span></td></tr>
+      <tr data-n="12"><td><span class="num">12</span></td><td><a href="https://www.airbnb.fr/rooms/53727122">Chalet de Bluche (le copain)</a></td><td>Bluche, ~7 min</td><td class="n">—</td><td>2 ch. + canapé-lit, 1 sdb</td><td><span class="tag bad">Dates indisponibles pour l'instant</span><span class="tag">Gratuite jusqu'à ~1 mois avant</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Booking est plus cher : son logement entier le moins cher pour 5 est cette même maison de Mollens, puis on passe à plus de 1 000 CHF. Avec l'annulation gratuite, on peut réserver tout de suite et annuler sans frais si on trouve mieux.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
   <h2>Autour, en voiture</h2>
   <p class="note" style="margin-top:0">Repères blancs 11 à 16 sur la carte (bouton « Environs »). Pistes à 5–25 min de route. Pas encore de prix 2027, donc pas d'estimation : à demander directement.</p>
   <div class="scroll"><table class="stack">
@@ -180,7 +195,9 @@ const E=[
  {n:13,s:"Petit Paradis",la:46.30936,lo:7.49540},
  {n:14,s:"Lens",la:46.2799,lo:7.4462,ap:1},
  {n:15,s:"Nonanteneuf",la:46.28765,lo:7.52075},
- {n:16,s:"Swiss Plage",la:46.30048,lo:7.56494}
+ {n:16,s:"Swiss Plage",la:46.30048,lo:7.56494},
+ {n:17,s:"Randogne 456 €",la:46.3116,lo:7.5017,ap:1},
+ {n:19,s:"Mollens 771 €",la:46.3154,lo:7.5201,ap:1}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const X=lo=>(lo-7.470)*50000, Y=la=>(46.316-la)*72200, M=0.649;
@@ -248,7 +265,7 @@ const initMap=()=>{
   E.forEach(o=>L.marker([o.la,o.lo],{icon:L.divIcon({className:'',html:`<div class="lpin env" data-n="${o.n}"><b>${o.n}</b><span>${esc(o.s)}${o.ap?' ~':''}</span></div>`,iconSize:null,iconAnchor:[17,17]})}).addTo(m));
   const all=pts.concat(E.map(o=>[o.la,o.lo]));
   const C=L.control({position:'topright'});
-  C.onAdd=()=>{const d=L.DomUtil.create('div','mapbtn');d.innerHTML='<button type="button" data-v="c" class="on">Crans-Montana</button><button type="button" data-v="e">Environs (11–16)</button>';L.DomEvent.disableClickPropagation(d);
+  C.onAdd=()=>{const d=L.DomUtil.create('div','mapbtn');d.innerHTML='<button type="button" data-v="c" class="on">Crans-Montana</button><button type="button" data-v="e">Environs (11–19)</button>';L.DomEvent.disableClickPropagation(d);
    d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;d.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));m.fitBounds(b.dataset.v==='e'?all:pts,{padding:[40,40]});});return d;};
   C.addTo(m);
   m.fitBounds(pts,{padding:[40,40]});
