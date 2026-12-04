@@ -93,10 +93,10 @@ ol.q{margin:0;padding-left:22px}ol.q li{margin-bottom:6px}
   <div>
     <a class="bigmap" href="https://www.google.com/maps/dir/46.31169,7.47994/46.3112,7.4815/46.3195,7.4975/46.3116,7.5017/46.3092,7.4962">Voir tous les logements sur Google Maps ↗</a>
     <div class="map fig" id="map" role="img" aria-label="Carte schématique du plateau de Montana avec les logements numérotés"></div>
-    <p class="note">Le bouton jaune ouvre la vraie carte : départ (A), puis Corfou, Barzettes-Vacances, Randogne et le chalet de Bluche (B à E). Ouverte depuis le fichier ou un hébergeur classique, la carte ci-dessus est une vraie carte OpenStreetMap ; sur claude.ai, qui bloque les fonds de carte, elle se replie sur un schéma à l'échelle. Les annonces Airbnb et d'agence ne donnent l'adresse exacte qu'après réservation : leurs repères (marqués ~) sont approximatifs. La Place d'Ycoor, l'auberge du Petit Paradis et le Nonanteneuf sont placés exactement.</p>
+    <p class="note">Le bouton jaune ouvre la vraie carte : départ (A), puis Corfou, Barzettes-Vacances, Randogne et le chalet de Bluche (B à E). Ouverte depuis le fichier ou un hébergeur classique, la carte ci-dessus est une vraie carte OpenStreetMap ; sur claude.ai, qui bloque les fonds de carte, elle se replie sur un schéma à l'échelle. Les annonces Airbnb et d'agence ne donnent l'adresse exacte qu'après réservation : leurs repères (marqués ~) sont approximatifs. La Place d'Ycoor est placée exactement.</p>
   </div>
   <div>
-    <h2>Toutes les options, du moins cher au plus cher</h2>
+    <h2>Logements entiers, du moins cher au plus cher</h2>
     <ul class="list" id="list"></ul>
     <p class="note">Prix pour 2 nuits. Numéro blanc : à faire en voiture (bouton « Environs » sur la carte). « Prix réel » : relevé sur Airbnb ou Booking le 4 décembre 2026 pour ces dates, frais compris, annulation gratuite (1 € ≈ 0,93 CHF pour le tri). « Estimation » : fourchette du marché, pas encore de tarif publié.</p>
   </div>
@@ -117,7 +117,7 @@ ol.q{margin:0;padding-left:22px}ol.q li{margin-bottom:6px}
     <div class="card"><h3>2. Corfou A 5</h3><p>Si Interhome accepte 2 nuits : le moins cher des appartements bien placés, 2 salles de bain, à 2 minutes à pied du départ.</p></div>
     <div class="card"><h3>3. Barzettes-Vacances</h3><p>L'appartement estimé le moins cher pour 5, avec parking. Mais il est à 1,6 km au-dessus du centre, long à rejoindre à pied après la course.</p></div>
   </div>
-  <p class="note">Retirés car au-dessus de 600 € les 2 nuits : Merises 20, Helvetia Intergolf, auberge Bella Lui, Grenon–Ycoor, le duplex, et les annonces réelles de Crans (651 €), Mollens (771 €) et Lens (750 CHF).</p>
+  <p class="note">Retirés car au-dessus de 600 € les 2 nuits : Merises 20, Helvetia Intergolf, auberge Bella Lui, Grenon–Ycoor, le duplex, et les annonces réelles de Crans (651 €), Mollens (771 €) et Lens (750 CHF). Retirés aussi car ce ne sont pas des logements entiers : l'auberge du Petit Paradis et l'appart-hôtel Nonanteneuf.</p>
 </div></section>
 
 <section class="band dark"><div class="wrap cols">
@@ -155,8 +155,6 @@ const D=[
  {s:"Barzettes Airbnb",t:"Airbnb Barzettes, pied de télécabine",u:"https://www.airbnb.fr/rooms/51481565",la:46.3206,lo:7.4988,ap:1,d:"~1,8 km à pied",bed:"2 ch., 5",sdb:"1",p:"500–900 CHF",key:501,k:[["Superhôte","good"],["Loin après la course","bad"]]},
  {s:"Chalet Bluche",hl:1,t:"Chalet de Bluche (le copain)",u:"https://www.airbnb.fr/rooms/53727122",la:46.3092,lo:7.4962,ap:1,car:1,q:"Bluche, Crans-Montana",d:"~7 min en voiture",bed:"2 ch. (1 double, 1 simple) + canapé-lit",sdb:"1",p:"dates indispo.",key:90001,k:[["5,0/5 (26 avis)","good"],["Parking, lave-linge","good"],["Annulation gratuite jusqu'au 11 août","good"],["Septembre 2027 pas ouvert","bad"]]},
  {s:"Icogne",t:"Airbnb appartement rénové, Icogne",u:"https://www.airbnb.fr/rooms/51627827",la:46.2908,lo:7.4391,ap:1,car:1,q:"Icogne, Valais",d:"~5 min en voiture",bed:"2 ch., 4 lits",sdb:"1",p:"dates indispo.",key:90002,k:[["4,77/5","good"],["Septembre 2027 pas ouvert","bad"]]},
- {s:"Petit Paradis",t:"Auberge du Petit Paradis",u:"https://www.myswitzerland.com/en/accommodations/auberge-du-petit-paradis/",la:46.30936,lo:7.49540,car:1,q:"Auberge du Petit Paradis, Rue Saint-François 1, Bluche",d:"~7 min en voiture",bed:"Chambres et appartements",sdb:"?",p:"à demander",key:90003,k:[["+41 27 481 21 48","good"],["Pas sur Booking","bad"]]},
- {s:"Nonanteneuf",t:"Nonanteneuf appart-hôtel, Sierre",u:"https://www.booking.com/hotel/ch/nonanteneuf-sierre.fr.html",la:46.28765,lo:7.52075,car:1,q:"Nonanteneuf, Route de Sion 38, Sierre",d:"~20 min en voiture",bed:"Studios pour 2 : 2 ou 3",sdb:"1 par studio",p:"complet",key:90004,k:[["Complet sur Booking pour ces dates","bad"]]}
 ].sort((a,b)=>a.key-b.key);
 D.forEach((o,i)=>o.n=i+1);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
